@@ -126,17 +126,31 @@ aside { display: flex; flex-direction: column; gap: 16px; }
 .body th { background: var(--red); }
 .art-f { display: flex; padding: 0 20px 18px; }
 
+/* ===== لعبة X O (بتظهر في القايمة الجانبية على الموبايل بس) ===== */
+.ttt { display: none; text-align: center; }
+.ttt h3 { font-size: 1rem; font-weight: 900; color: var(--red); margin-bottom: 8px; }
+.ttt-lv { display: flex; gap: 4px; margin-bottom: 10px; }
+.ttt-lv button { flex: 1; background: transparent; border: 1px solid var(--red); border-radius: 999px; font-size: .8rem; line-height: 1.8; }
+.ttt-lv button[aria-pressed="true"] { background: var(--red); }
+.ttt-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; direction: ltr; max-width: 210px; margin: auto; }
+.cell { aspect-ratio: 1; background: transparent; border: 1px solid var(--red); border-radius: 10px; font-size: 1.8rem; font-weight: 900; line-height: 1; }
+.cell:not(:disabled):hover { background: var(--soft); }
+.cell.x { color: var(--white); }
+.cell.o { color: var(--red); }
+.ttt-msg { min-height: 1.8em; margin-top: 8px; font-size: .9rem; }
+.ttt-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .75rem; }
+.ttt-foot small { opacity: .7; }
+.ttt-foot button { background: var(--red); border: 0; border-radius: 999px; padding: 0 14px; }
+
 /* ===== عن المنصة ===== */
 .about { display: grid; gap: 14px; }
 .about h3 { margin-bottom: 2px; }
 .about p { font-size: .9rem; opacity: .8; line-height: 1.7; }
 .ab-top { display: flex; gap: 12px; align-items: center; }
+.stats { display: flex; justify-content: space-between; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 12px; padding: 4px 14px; font-size: .85rem; }
+.stats span { opacity: .75; }
+.stats b { color: var(--red); font-weight: 900; }
 .ab-logo { width: 56px; height: 56px; border-radius: 50%; border: 1px solid var(--red); object-fit: cover; flex: none; }
-.stats { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); border-radius: 12px; }
-.stats div { padding: 6px 4px; text-align: center; line-height: 1.35; border-inline-start: 1px solid var(--line); }
-.stats div:first-child { border: 0; }
-.stats b { display: block; color: var(--red); font-size: 1.05rem; font-weight: 900; }
-.stats span { font-size: .75rem; opacity: .75; }
 
 /* ===== صفحة التواصل ===== */
 .ct h2 { font-size: 1.6rem; font-weight: 900; }
@@ -178,9 +192,10 @@ aside { display: flex; flex-direction: column; gap: 16px; }
   #menuBtn { order: 1; } .brand { order: 2; margin: auto; font-size: 1.15rem; } #searchBtn { order: 3; }
   .search { order: 4; flex: 1 1 100%; display: none; }
   .top.searching .search { display: block; }
-  .nav { position: fixed; inset-block: 0; inset-inline-start: 0; width: min(300px, 80vw); flex-direction: column; direction: rtl; margin: 0; padding: 70px 16px 16px; background: var(--black); border-inline-end: 2px solid var(--red); z-index: 70; transform: translateX(100%); visibility: hidden; transition: transform .25s, visibility .25s; }
+  .nav { position: fixed; inset-block: 0; inset-inline-start: 0; width: min(300px, 80vw); flex-direction: column; direction: rtl; margin: 0; padding: 70px 16px 16px; background: var(--black); border-inline-end: 2px solid var(--red); z-index: 70; transform: translateX(100%); visibility: hidden; overflow-y: auto; transition: transform .25s, visibility .25s; }
   .nav.open { transform: none; visibility: visible; }
   .nav a { padding: 8px 16px; }
+  .ttt { display: block; margin-top: 14px; padding: 12px; border: 1px solid var(--line); border-radius: var(--r); }
   .chips { display: flex; gap: 8px; overflow-x: auto; padding: 10px 12px 0; scrollbar-width: none; }
   .chips a { flex: none; border: 1px solid var(--red); border-radius: 999px; padding: 0 16px; }
   .chips a.on { background: var(--red); }

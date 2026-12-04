@@ -117,6 +117,91 @@ function setImg(img, p, host = img.parentElement) {
   findImage(p).then(u => { if (u) img.src = u; else host.classList.add("noimg"); });
 }
 
+// ===== لعبة X O (أنت X والكمبيوتر O) — بتظهر في القايمة الجانبية على الموبايل =====
+function initGame(host) {
+  const LINES = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
+  const LEVELS = [["easy", "عادي"], ["hard", "صعب"], ["imp", "مستحيل"]];
+  const RND = { easy: .5, hard: .15 }; // احتمال إن الكمبيوتر يلعب حركة عشوائية (مستحيل = بيلعب بأفضل حركة دايمًا)
+  const score = Object.fromEntries(LEVELS.map(([k]) => [k, { w: 0, l: 0, d: 0 }]));
+  let b, over, gen = 0, level = "easy";
+  host.className = "ttt";
+  host.innerHTML = `<h3>استراحة: X O</h3><div class="ttt-lv" role="group" aria-label="مستوى الصعوبة"></div><div class="ttt-board"></div><p class="ttt-msg" aria-live="polite"></p>
+    <div class="ttt-foot"><small></small><button type="button">لعبة جديدة</button></div>`;
+  const lv = $(".ttt-lv", host), board = $(".ttt-board", host), msg = $(".ttt-msg", host), sc = $("small", host);
+  for (let i = 0; i < 9; i++) {
+    const c = document.createElement("button");
+    c.type = "button"; c.setAttribute("aria-label", "خانة " + (i + 1)); c.onclick = () => play(i);
+    board.append(c);
+  }
+  const cells = [...board.children];
+  LEVELS.forEach(([k, t]) => {
+    const c = document.createElement("button");
+    c.type = "button"; c.textContent = t; c.dataset.k = k;
+    c.onclick = () => { level = k; reset(); };
+    lv.append(c);
+  });
+  const result = s => {
+    for (const [x, y, z] of LINES) if (s[x] && s[x] === s[y] && s[x] === s[z]) return s[x];
+    return s.includes(null) ? null : "draw";
+  };
+  const finish = p => { // أول خانة تكمّل خط للاعب p
+    for (const l of LINES) { const v = l.map(i => b[i]); if (v.filter(q => q === p).length === 2 && v.includes(null)) return l[v.indexOf(null)]; }
+    return -1;
+  };
+  function minimax(st, turn) { // O بيكبّر النتيجة و X بيصغّرها
+    const r = result(st);
+    if (r === "O") return 1;
+    if (r === "X") return -1;
+    if (r === "draw") return 0;
+    const sc = [];
+    st.forEach((v, i) => { if (!v) { st[i] = turn; sc.push(minimax(st, turn === "O" ? "X" : "O")); st[i] = null; } });
+    return turn === "O" ? Math.max(...sc) : Math.min(...sc);
+  }
+  function best() {
+    let bm = -1, bs = -2;
+    b.forEach((v, i) => { if (!v) { b[i] = "O"; const sc = minimax(b, "X"); b[i] = null; if (sc > bs) { bs = sc; bm = i; } } });
+    return bm;
+  }
+  function ai() {
+    if (level === "imp") return best();
+    const free = b.map((v, i) => (v ? -1 : i)).filter(i => i >= 0);
+    if (Math.random() < RND[level]) return free[Math.random() * free.length | 0];
+    let m = finish("O"); if (m < 0) m = finish("X");
+    if (m < 0 && !b[4]) m = 4;
+    if (m < 0) m = [0, 2, 6, 8, 1, 3, 5, 7].find(i => !b[i]);
+    return m;
+  }
+  function paint() {
+    cells.forEach((c, i) => { c.textContent = b[i] || ""; c.className = "cell" + (b[i] ? " " + b[i].toLowerCase() : ""); c.disabled = !!b[i] || over; });
+    lv.querySelectorAll("button").forEach(c => c.setAttribute("aria-pressed", c.dataset.k === level));
+    const t = score[level];
+    sc.textContent = `فزت ${t.w} · خسرت ${t.l} · تعادل ${t.d}`;
+  }
+  function end(r) {
+    over = true;
+    if (r === "X") { score[level].w++; msg.textContent = "فزت! 🎉"; }
+    else if (r === "O") { score[level].l++; msg.textContent = "الكمبيوتر فاز 😅"; }
+    else { score[level].d++; msg.textContent = "تعادل 🤝"; }
+  }
+  function play(i) {
+    if (over || b[i]) return;
+    b[i] = "X";
+    let r = result(b);
+    if (r) { end(r); paint(); return; }
+    over = true; msg.textContent = "الكمبيوتر بيفكر..."; paint();
+    const g = gen;
+    setTimeout(() => {
+      if (g !== gen) return;
+      b[ai()] = "O"; over = false; r = result(b);
+      if (r) end(r); else msg.textContent = "دورك (X)";
+      paint();
+    }, 350);
+  }
+  function reset() { b = Array(9).fill(null); over = false; gen++; msg.textContent = "دورك (X)"; paint(); }
+  $("button", $(".ttt-foot", host)).onclick = reset;
+  reset();
+}
+
 function initChrome(active) {
   const top = $(".top"), nav = $("#nav"), scrim = $("#scrim"), mb = $("#menuBtn"), sb = $("#searchBtn"), inp = $("#search");
   const setMenu = o => { nav.classList.toggle("open", o); scrim.hidden = !o; mb.setAttribute("aria-expanded", o); };
@@ -132,6 +217,7 @@ function initChrome(active) {
   const items = [["home", "كل الأخبار"], ...Object.entries(CATS).map(([k, v]) => [k, v.ar])];
   $("#chips").innerHTML = items.map(([k, t]) => `<a href="index.html#${k}" data-go="${k}" class="${k === active ? "on" : ""}">${t}</a>`).join("");
   nav.querySelectorAll("a").forEach(a => a.classList.toggle("on", a.dataset.go === active));
+  const g = document.createElement("div"); nav.append(g); initGame(g);
 }
 
 // أيقونات وروابط التواصل (بتتستخدم في الأسايد وصفحة Contact Us)
@@ -162,11 +248,7 @@ function buildAside(el, active) {
     <section class="box about">
       <div class="ab-top"><img class="ab-logo" src="logo.png" alt=""><div><h3>عن RASHADOOZ ZONE</h3>
         <p>منصة عربية لأخبار البرمجة والذكاء الاصطناعي والألعاب، أخبار ومقالات بلغة مبسطة في مكان واحد.</p></div></div>
-      <div class="stats">
-        <div><b>${posts.length}</b><span>خبر</span></div>
-        <div><b>${Object.keys(CATS).length}</b><span>قسم</span></div>
-        <div><b>${formatDate(byDate[0].date).split(" · ")[0]}</b><span>آخر تحديث</span></div>
-      </div>
+      <div class="stats"><span>آخر تحديث</span><b>${formatDate(byDate[0].date).split(" · ")[0]}</b></div>
       <div class="social">${LINKS.map(l => `<a href="${l.h}"${linkAttr(l)}>${ICONS[l.k]}${l.t}</a>`).join("")}</div>
     </section>`;
   el.querySelectorAll(".mini").forEach((a, k) => setImg(a.querySelector("img"), top[k], a));
