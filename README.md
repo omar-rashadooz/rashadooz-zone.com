@@ -190,13 +190,6 @@ The site will be available at `https://<username>.github.io/<repository>/`.
 - **Categories:** add an entry to `CATS` in `posts.js` and use its key as the `category` of a post. Add a matching link to the navigation in `index.html` and `post.html`.
 - **Slider length and speed:** change `byDate.slice(0, 5)` in `script.js` for the number of slides, and `MS` for the interval. Keep the `3s` duration in the `fill` animation in `style.css` in sync with it.
 
-## Roadmap
-
-- [ ] Post tags and tag pages
-- [ ] Light theme toggle
-- [ ] RSS feed
-- [ ] Automatic sitemap generation
-- [ ] English interface option
 
 ## Contact
 
