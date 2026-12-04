@@ -443,11 +443,6 @@ The website is currently a static front-end project. Features requiring shared u
 - **Discord:** [Join the Community](https://discord.gg/8DaZQyMmX)
 - **Website:** [RASHADOOZ ZONE](https://omar-rashadooz.github.io/rashadooz-zone.com/)
 
----
-
-## 📄 License
-
-No `LICENSE` file is currently listed in the repository. Please contact the repository owner before redistributing or reusing project code and assets.
 
 ---
 
