@@ -25,12 +25,24 @@ const posts = [
 
 const MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
 
-// "منذ X أسبوع · شهر سنة"
+// يقبل 2026-12-5 أو 2026-12-05 (من غير ما يهم الصفر)
+function parseDate(str) {
+  const [y, m, d] = String(str).trim().split("-").map(Number);
+  return new Date(y, (m || 1) - 1, d || 1);
+}
+
+// "اليوم" / "منذ X أيام" / "منذ X أسابيع" + شهر وسنة
 function formatDate(dateStr) {
-  const d = new Date(dateStr + "T00:00:00");
-  const weeks = Math.floor((Date.now() - d.getTime()) / (7 * 24 * 60 * 60 * 1000));
+  const d = parseDate(dateStr);
+  if (isNaN(d)) return "";
+  const t = new Date(); t.setHours(0, 0, 0, 0);
+  const days = Math.max(0, Math.round((t - d) / 86400000));
+  const weeks = Math.floor(days / 7);
   let ago;
-  if (weeks <= 0) ago = "هذا الأسبوع";
+  if (days === 0) ago = "اليوم";
+  else if (days === 1) ago = "أمس";
+  else if (days === 2) ago = "منذ يومين";
+  else if (days < 7) ago = `منذ ${days} أيام`;
   else if (weeks === 1) ago = "منذ أسبوع";
   else if (weeks === 2) ago = "منذ أسبوعين";
   else if (weeks <= 10) ago = `منذ ${weeks} أسابيع`;
@@ -99,7 +111,7 @@ function makeLikeButton(p) {
 const $ = (s, r = document) => r.querySelector(s);
 const CATS = { programming: { en: "Programming", ar: "البرمجة" }, games: { en: "Games", ar: "الألعاب" } };
 // الأحدث أولًا (لو التاريخ واحد يفضل ترتيب القايمة)
-const byDate = [...posts].sort((a, b) => b.date.localeCompare(a.date) || posts.indexOf(a) - posts.indexOf(b));
+const byDate = [...posts].sort((a, b) => parseDate(b.date) - parseDate(a.date) || posts.indexOf(a) - posts.indexOf(b));
 
 function setImg(img, p, host = img.parentElement) {
   findImage(p).then(u => { if (u) img.src = u; else host.classList.add("noimg"); });
@@ -122,6 +134,19 @@ function initChrome(active) {
   nav.querySelectorAll("a").forEach(a => a.classList.toggle("on", a.dataset.go === active));
 }
 
+// أيقونات وروابط التواصل (بتتستخدم في الأسايد وصفحة Contact Us)
+const ICONS = {
+  mail: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>',
+  instagram: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg>',
+  discord: '<svg viewBox="0 0 24 24"><path d="M7 6c3-1.3 7-1.3 10 0 2 1 3 4 3 8-1.5 1.5-3 2-4.5 2.2l-1-1.6M7 6C5 7 4 10 4 14c1.5 1.5 3 2 4.500 2.200l1-1.600"/><circle cx="9" cy="12" r="1.200"/><circle cx="15" cy="12" r="1.200"/></svg>'
+};
+const LINKS = [
+  { k: "discord", t: "Discord", h: "https://discord.gg/8DaZQyMmX", s: "انضم لسيرفر RASHADOOZ", ext: 1 },
+  { k: "instagram", t: "Instagram", h: "https://www.instagram.com/rashadooz_zone", s: "@rashadooz_zone", ext: 1 },
+  { k: "mail", t: "Email", h: "mailto:omarmrashad92@gmail.com", s: "omarmrashad92@gmail.com" }
+];
+const linkAttr = l => (l.ext ? ' target="_blank" rel="noopener"' : "");
+
 function buildAside(el, active) {
   const count = c => posts.filter(p => p.category === c).length;
   const top = [...posts].sort((a, b) => b.likes - a.likes).slice(0, 5);
@@ -134,11 +159,16 @@ function buildAside(el, active) {
     <section class="box"><h3>الأكثر إعجابًا</h3><ul>
       ${top.map(p => `<li><a class="mini" href="post.html?id=${p.id}"><img alt=""><span>${esc(p.title)}</span></a></li>`).join("")}
     </ul></section>
-    <section class="box"><h3>تابعنا</h3><div class="social">
-      <a href="https://discord.gg/8DaZQyMmX" target="_blank" rel="noopener">Discord</a>
-      <a href="https://www.instagram.com/rashadooz_zone" target="_blank" rel="noopener">Instagram</a>
-      <a href="mailto:omarmrashad92@gmail.com">Email</a></div></section>
-    <section class="box about"><h3>عن المنصة</h3><p>مركزك الأول لأخبار البرمجة والذكاء الاصطناعي والألعاب. أحدث الأخبار والمقالات في مكان واحد.</p></section>`;
+    <section class="box about">
+      <div class="ab-top"><img class="ab-logo" src="logo.png" alt=""><div><h3>عن RASHADOOZ ZONE</h3>
+        <p>منصة عربية لأخبار البرمجة والذكاء الاصطناعي والألعاب، أخبار ومقالات بلغة مبسطة في مكان واحد.</p></div></div>
+      <div class="stats">
+        <div><b>${posts.length}</b><span>خبر</span></div>
+        <div><b>${Object.keys(CATS).length}</b><span>قسم</span></div>
+        <div><b>${formatDate(byDate[0].date).split(" · ")[0]}</b><span>آخر تحديث</span></div>
+      </div>
+      <div class="social">${LINKS.map(l => `<a href="${l.h}"${linkAttr(l)}>${ICONS[l.k]}${l.t}</a>`).join("")}</div>
+    </section>`;
   el.querySelectorAll(".mini").forEach((a, k) => setImg(a.querySelector("img"), top[k], a));
 }
 

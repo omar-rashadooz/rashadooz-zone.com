@@ -64,6 +64,29 @@ buildSlider(byDate.slice(0, 5));
 buildAside($("#aside"), cur);
 initChrome(cur);
 
+
+// ----- صفحة التواصل -----
+$("#contact").innerHTML = `
+  <h2>تواصل معنا</h2>
+  <p class="ct-lead">عندك خبر، اقتراح، أو عايز نتعاون؟ اختار الطريقة اللي تناسبك.</p>
+  <div class="ct-grid">${LINKS.map(l => `<a class="ct-card" href="${l.h}"${linkAttr(l)}>${ICONS[l.k]}<h3>${l.t}</h3><small>${l.s}</small></a>`).join("")}</div>
+  <form class="ct-form" id="ctForm">
+    <h3>ابعتلنا رسالة</h3>
+    <div class="row">
+      <input name="name" placeholder="اسمك" autocomplete="name" required aria-label="الاسم">
+      <select name="topic" aria-label="الموضوع"><option>اقتراح خبر</option><option>الإبلاغ عن خطأ</option><option>تعاون وإعلان</option><option>أخرى</option></select>
+    </div>
+    <textarea name="msg" placeholder="اكتب رسالتك هنا..." required aria-label="الرسالة"></textarea>
+    <button type="submit">إرسال عبر البريد</button>
+    <small>هيفتح تطبيق البريد عندك والرسالة مكتوبة جاهزة للإرسال.</small>
+  </form>`;
+$("#ctForm").onsubmit = e => {
+  e.preventDefault();
+  const f = e.target;
+  location.href = "mailto:omarmrashad92@gmail.com?subject=" + encodeURIComponent("[RASHADOOZ ZONE] " + f.topic.value) +
+    "&body=" + encodeURIComponent(f.msg.value + "\n\n— " + f.name.value);
+};
+
 // ----- التنقل + البحث -----
 function render() {
   const q = normalize(input.value), searching = !!q;
