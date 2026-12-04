@@ -1,85 +1,257 @@
-# 🔴 RASHADOOZ ZONE
+# RASHADOOZ ZONE 🔴
 
-### Your Hub for Programming, Technology & Gaming
+### Arabic Programming & Gaming News Platform
+
+![RASHADOOZ ZONE](logo.png)
+
+[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
+[![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
+[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+[![GitHub Pages](https://img.shields.io/badge/Hosted%20on-GitHub%20Pages-222222?style=flat-square&logo=githubpages&logoColor=white)](https://pages.github.com/)
+
+**RASHADOOZ ZONE** is an Arabic-focused website covering programming, technology, and gaming. It brings articles together in a lightweight news-feed interface, with dedicated categories, individual article pages, and Arabic-aware search.
 
 <p align="center">
-&#x20; <img src="logo.png" alt="RASHADOOZ ZONE Logo" width="180">
-</p>
-
-<p align="center">
-&#x20; <strong>A modern Arabic platform for programming news, gaming updates, and technology content.</strong>
-</p>
-
-<p align="center">
-&#x20; <a href="[https://omar-rashadooz.github.io/rashadooz-zone.com/](https://omar-rashadooz.github.io/rashadooz-zone.com/)">
-&#x20;   🌐 Visit Website
-&#x20; </a>
-&#x20; •
-&#x20; <a href="[https://github.com/omar-rashadooz/rashadooz-zone.com](https://github.com/omar-rashadooz/rashadooz-zone.com)">
-&#x20;   💻 Source Code
-&#x20; </a>
-&#x20; •
-&#x20; <a href="[https://www.instagram.com/rashadooz_zone](https://www.instagram.com/rashadooz_zone)">
-&#x20;   📸 Instagram
-&#x20; </a>
-&#x20; •
-&#x20; <a href="[https://discord.gg/8DaZQyMmX](https://discord.gg/8DaZQyMmX)">
-&#x20;   💬 Discord
-&#x20; </a>
+  <a href="https://omar-rashadooz.github.io/rashadooz-zone.com/">🌐 Visit Website</a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/omar-rashadooz/rashadooz-zone.com">💻 Source Code</a>
 </p>
 
 ---
 
-## 📖 About The Project
+## 📑 Table of Contents
 
-**RASHADOOZ ZONE** is a lightweight, Arabic-focused website dedicated to programming, technology, and gaming news.
+- [Overview](#-overview)
+- [Features](#-features)
+- [Technology Stack](#-technology-stack)
+- [Architecture](#-architecture)
+- [Project Structure](#-project-structure)
+- [Getting Started](#-getting-started)
+- [Adding Articles](#-adding-a-new-article)
+- [Search System](#-search-system)
+- [Likes System](#-likes-system)
+- [Deployment](#-deployment)
+- [Implementation Notes](#-current-implementation-notes)
+- [Contact](#-contact)
+- [License](#-license)
 
-Built with pure HTML, CSS, and JavaScript, the platform provides a clean reading experience with an Arabic RTL interface, responsive layouts, and a simple file-based publishing system.
+---
 
-The project is designed to be easy to maintain, lightweight to host, and accessible directly through GitHub Pages.
+## 📖 Overview
 
-### 🎯 Project Goals
+RASHADOOZ ZONE is a static website built using vanilla HTML, CSS, and JavaScript.
 
-- Deliver programming and gaming news in Arabic.
-- Provide a clean and responsive reading experience.
-- Make publishing new articles simple and straightforward.
-- Keep the codebase lightweight without requiring a backend or database.
+The project focuses on making programming and gaming content accessible to Arabic-speaking readers through a straightforward interface.
+
+Instead of relying on a traditional backend or database, the website uses JavaScript and individual text files to manage and display articles.
+
+### Main Sections
+
+| Section | Description |
+|---|---|
+| Home | Main landing page and news feed |
+| Programming | Programming and technology articles |
+| Games | Gaming-related articles and news |
+| Contact Us | Contact and community information |
+
+---
 
 ## ✨ Features
 
-| Feature              | Description                                                                                |
-| -------------------- | ------------------------------------------------------------------------------------------ |
-| 📰 News Feed         | A social-media-inspired feed with article images and previews.                             |
-| 💻 Programming       | Dedicated programming news section.                                                        |
-| 🎮 Gaming            | Dedicated gaming news section.                                                             |
-| 🔎 Smart Search      | Search through article titles and content.                                                 |
-| 🇪🇬 Arabic Search   | Arabic text normalization, including hamza and taa marbuta handling and diacritic removal. |
-| ❤️ Likes Counter     | Individual like counters for articles.                                                     |
-| 📅 Publication Dates | Relative dates with month and year information.                                            |
-| 🆕 Latest Articles   | Highlights the latest programming and gaming articles.                                     |
-| 📱 Responsive UI     | Designed for mobile and desktop screens.                                                   |
-| ↔️ RTL Support       | Right-to-left Arabic interface.                                                            |
-| 🎨 Custom Design     | Minimal black, red, and white visual identity.                                             |
-| 🔤 Cairo Typography  | Uses custom Cairo font files.                                                              |
+### 📰 News Feed
+A social-media-inspired article feed featuring article titles, images, publication dates, and content previews.
+
+### 💻 Programming & Technology
+A dedicated section for programming, software, operating systems, and technology topics.
+
+### 🎮 Gaming
+A separate category for gaming articles, franchises, updates, and related content.
+
+### 🔎 Arabic-Aware Search
+Search across article titles and article contents, with text normalization for Arabic and English.
+
+### 📄 Individual Article Pages
+Every article has its own URL using an article ID:
+
+```text
+post.html?id=1
+```
+
+### ❤️ Like Interaction
+Visitors can interact with individual article like buttons. The current implementation stores their liked state locally in the browser.
+
+### 📅 Publication Dates
+Article dates are displayed using Arabic month names and relative week information.
+
+### 🆕 Latest Articles
+The homepage highlights the latest programming article and gaming article.
+
+### 📱 Responsive Interface
+A mobile-friendly layout designed for different screen sizes.
+
+### ↔️ Arabic RTL Layout
+Right-to-left presentation for a natural Arabic reading experience.
+
+### 🎨 Custom Visual Identity
+A simple visual system built around three main colors:
+
+- Black
+- Red
+- White
+
+### 🔤 Cairo Typography
+Uses local Cairo font files for Arabic typography.
+
+---
 
 ## 🛠️ Technology Stack
 
-\<p>   \<img src="[https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge\&logo=html5\&logoColor=white)" alt="HTML5">   \<img src="[https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge\&logo=css3\&logoColor=white)" alt="CSS3">   \<img src="[https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge\&logo=javascript\&logoColor=black)" alt="JavaScript">   \<img src="[https://img.shields.io/badge/GitHub_Pages-222222?style=for-the-badge&logo=githubpages&logoColor=white](https://img.shields.io/badge/GitHub_Pages-222222?style=for-the-badge\&logo=githubpages\&logoColor=white)" alt="GitHub Pages"> \</p>
+| Technology | Role |
+|---|---|
+| HTML5 | Page structure and semantic content |
+| CSS3 | Visual design and responsive layouts |
+| Vanilla JavaScript | Application logic and interactions |
+| Fetch API | Loading article text files |
+| Local Storage | Remembering locally liked articles |
+| Session Storage | Maintaining displayed like-count values during a session |
+| GitHub Pages | Static website hosting |
 
-| Technology   | Purpose                                          |
-| ------------ | ------------------------------------------------ |
-| HTML5        | Website structure and content                    |
-| CSS3         | Styling, layout, and responsive design           |
-| JavaScript   | Search, navigation, news feed, and article logic |
-| Fetch API    | Loading article content                          |
-| GitHub Pages | Static website hosting                           |
-| Cairo Font   | Arabic typography                                |
+### No Framework Required
 
-**Architecture:** Static front-end website. No backend server or database is required for deployment.
+The current project does not require:
+
+- React
+- Vue
+- Angular
+- Node.js
+- npm packages
+- A database
+- A backend server
+
+The website runs using standard browser technologies.
+
+---
+
+## 🏗️ Architecture
+
+The project uses a simple file-based content architecture.
+
+```text
+                 RASHADOOZ ZONE
+                        |
+             +----------+----------+
+             |                     |
+          index.html             post.html
+             |                     |
+          script.js              post.js
+             |                     |
+             +----------+----------+
+                        |
+                     posts.js
+                        |
+               +--------+--------+
+               |                 |
+           Article Data      Shared Logic
+               |
+       +-------+-------+
+       |               |
+   photo_numN.png   subject_numN.txt
+       |               |
+   Article Image    Article Content
+```
+
+### How It Works
+
+1. `posts.js` defines the article records and shared functions.
+2. `script.js` builds the homepage feed using the article data.
+3. The Fetch API loads each article's text file.
+4. Article images are loaded using their corresponding IDs.
+5. Clicking an article opens `post.html` with its ID.
+6. `post.js` handles the individual article page.
+
+This keeps article content separate from the main application logic.
+
+---
+
+## 📁 Project Structure
+
+```text
+rashadooz-zone.com/
+│
+├── .github/
+│   └── workflows/
+│
+├── index.html
+├── post.html
+│
+├── style.css
+├── script.js
+├── post.js
+├── posts.js
+│
+├── logo.png
+│
+├── Cairo-Bold.ttf
+├── Cairo-Black.ttf
+│
+├── photo_num1.png
+├── photo_num2.png
+├── ...
+│
+├── subject_num1.txt
+├── subject_num2.txt
+├── ...
+│
+├── sitemap.xml
+├── google619b0bc2ca0f6f28.html
+│
+└── README.md
+```
+
+### Core Files
+
+| File | Responsibility |
+|---|---|
+| `index.html` | Homepage structure |
+| `post.html` | Individual article structure |
+| `style.css` | Website styling |
+| `script.js` | Homepage feed, navigation, filtering, and search |
+| `post.js` | Individual article functionality |
+| `posts.js` | Article records and shared functions |
+| `logo.png` | Website logo |
+| `sitemap.xml` | Sitemap for search engines |
+
+### Article Assets
+
+Every article uses two files:
+
+```text
+photo_numN.png
+subject_numN.txt
+```
+
+`N` represents the article ID.
+
+For example:
+
+```text
+photo_num19.png
+subject_num19.txt
+```
+
+---
 
 ## 🚀 Getting Started
 
-You can run RASHADOOZ ZONE locally in just a few steps.
+### Requirements
+
+You need:
+
+- Git
+- Python 3
+- A modern web browser
+
+No additional JavaScript dependencies are required.
 
 ### 1. Clone the Repository
 
@@ -95,9 +267,7 @@ cd rashadooz-zone.com
 
 ### 3. Start a Local HTTP Server
 
-The website uses the Fetch API to load article content, so opening `index.html` directly may not work correctly.
-
-Run:
+The website uses the Fetch API to load external text files. Therefore, run it through a local HTTP server rather than opening `index.html` directly.
 
 ```bash
 python3 -m http.server 8000
@@ -105,175 +275,185 @@ python3 -m http.server 8000
 
 ### 4. Open the Website
 
-Visit:
+Navigate to:
 
 ```text
 http://localhost:8000
 ```
 
-That's it! The website should now be running locally.
+You should now be able to browse the website locally.
 
-## 📁 Project Structure
+To stop the server, press `CTRL + C` in your terminal.
 
-```text
-rashadooz-zone.com/
-│
-├── .github/
-│   └── workflows/       # GitHub Actions workflows
-│
-├── index.html           # Main website page
-├── post.html            # Individual article page
-│
-├── style.css            # Website styling
-├── script.js            # Main interface and feed logic
-├── post.js              # Article page logic
-├── posts.js             # Article database and shared functions
-│
-├── logo.png             # Website logo
-│
-├── Cairo-Bold.ttf       # Cairo Bold font
-├── Cairo-Black.ttf      # Cairo Black font
-│
-├── photo_numN.png       # Article images
-├── subject_numN.txt     # Article text content
-│
-├── sitemap.xml          # Search engine sitemap
-├── google*.html         # Google verification file
-│
-└── README.md            # Project documentation
-```
+---
 
 ## 📝 Adding a New Article
 
-One of the main advantages of RASHADOOZ ZONE is its simple publishing system.
+The article publishing system is file-based. You do not need to create a new HTML page for every article.
 
-You can publish a new article without modifying the website's core JavaScript logic.
+### Step 1 — Create the Article Image
 
-### Step 1 — Add the Article Image
-
-Upload an image using this naming format:
+Add an image to the repository:
 
 ```text
-photo_numN.png
+photo_num19.png
 ```
 
-Replace `N` with the article's unique ID.
-
-### Step 2 — Add the Article Content
+### Step 2 — Create the Article Content
 
 Create a text file:
 
 ```text
-subject_numN.txt
+subject_num19.txt
 ```
 
-Put your article content inside it.
+Write the full article inside this file.
+
+The content is stored as plain text and loaded through JavaScript.
 
 ### Step 3 — Register the Article
 
-Open `posts.js` and add a new article object at the beginning of the articles list:
+Open `posts.js` and find the `posts` array. Add a new object using the same property names and structure as the existing entries. For example:
 
 ```javascript
 {
     id: 19,
-    title: "Your Article Title",
+    title: "Your New Article Title",
     category: "programming",
     date: "2026-12-04",
-    likes: 120
+    likes: 0
 },
 ```
 
-### Article Properties
+### Article Configuration
 
-| Property   | Description                                              |
-| ---------- | -------------------------------------------------------- |
-| `id`       | Unique article ID matching the image and text filenames. |
-| `title`    | Article title.                                           |
-| `category` | `programming` or `games`.                                |
-| `date`     | Publication date in `YYYY-MM-DD` format.                 |
-| `likes`    | Initial like count.                                      |
+| Property | Type | Description |
+|---|---|---|
+| `id` | Number | Unique article identifier |
+| `title` | String | Article title |
+| `category` | String | `programming` or `games` |
+| `date` | String | Publication date: `YYYY-MM-DD` |
+| `likes` | Number | Initial displayed like value |
 
-**Important:** Keep the article ID consistent across the JavaScript entry, image filename, and text filename.
+### Important Rules
 
-### Step 4 — Publish
+- Every article must have a unique ID.
+- The image and text filenames must use the same ID.
+- The category must be exactly `programming` or `games`.
+- Use a valid, zero-padded date such as `2026-12-04`.
+- The article must be registered in `posts.js`.
 
-Commit and push your changes to the `main` branch.
+### Step 4 — Publish Your Changes
 
-GitHub Pages will publish the updated website after its deployment process completes.
+```bash
+git add .
+git commit -m "Add new article"
+git push origin main
+```
 
-## 🌍 Deployment
-
-RASHADOOZ ZONE is hosted using **GitHub Pages**.
-
-To deploy your own version:
-
-1. Fork or clone this repository.
-2. Open your repository settings.
-3. Navigate to **Pages**.
-4. Select **Deploy from a branch**.
-5. Choose the `main` branch.
-6. Select `/ (root)` as the deployment directory.
-7. Save your settings.
-
-Your website will be published through GitHub Pages.
-
-## 🎨 Design Philosophy
-
-RASHADOOZ ZONE follows a simple visual identity:
-
-- **Black:** A clean and modern foundation.
-- **Red:** Highlights and visual emphasis.
-- **White:** Readability and contrast.
-- **Cairo:** Typography optimized for Arabic content.
-- **RTL:** A natural reading experience for Arabic-speaking visitors.
-
-The goal is to keep the interface simple, recognizable, and focused on content.
-
-## 🔮 Future Improvements
-
-Potential areas for future development:
-
-- [ ] Advanced article filtering.
-- [ ] Improved article recommendation system.
-- [ ] Additional content categories.
-- [ ] Enhanced accessibility.
-- [ ] Further search improvements.
-- [ ] More interactive community features.
-
-## 🤝 Contributing
-
-Contributions, suggestions, and bug reports are welcome.
-
-If you want to improve the project:
-
-1. Fork the repository.
-2. Create a new branch.
-3. Make your changes.
-4. Commit your improvements.
-5. Open a Pull Request.
-
-Please keep contributions consistent with the project's lightweight architecture and existing design.
-
-## 📬 Contact & Community
-
-**Developer:** Omar Rashad
-
-- 📧 Email: [omarmrashad92@gmail.com](mailto\:omarmrashad92@gmail.com)
-- 🐙 GitHub: [@omar-rashadooz](https://github.com/omar-rashadooz)
-- 📸 Instagram: [@rashadooz_zone](https://www.instagram.com/rashadooz_zone)
-- 💬 Discord: [Join the Community](https://discord.gg/8DaZQyMmX)
-
-## 📄 License
-
-Please refer to the repository's license file for the applicable licensing terms.
+After GitHub Pages deploys the new commit, the article should become available on the website.
 
 ---
 
-\<p align="center">
-&#x20; \<strong>RASHADOOZ ZONE\</strong>
-&#x20; \<br>
-&#x20; Built with passion for programming, technology, and gaming.
-&#x20; \<br>\<br>
-&#x20; © 2026 RASHADOOZ ZONE — All Rights Reserved.
-\</p>
+## 🔎 Search System
 
+The search implementation supports both Arabic and English text.
+
+It searches through:
+
+- Article titles
+- Article text content
+
+### Arabic Text Normalization
+
+The search logic normalizes text before comparing it. Current normalization includes:
+
+| Original Characters | Normalized Characters |
+|---|---|
+| `أ إ آ` | `ا` |
+| `ة` | `ه` |
+| `ى` | `ي` |
+| Arabic diacritics | Removed |
+| Uppercase English | Lowercase English |
+
+For example, searches using different forms of Arabic letters can still match the corresponding article.
+
+---
+
+## ❤️ Likes System
+
+The project implements its likes interaction entirely on the front end.
+
+It uses:
+
+- `localStorage` to remember which articles a visitor has liked.
+- `sessionStorage` to maintain displayed base counts during a session.
+
+**Important:** The current implementation does not use a backend database or globally synchronized counter. Likes are local to each visitor's browser and should not be interpreted as verified community-wide statistics.
+
+---
+
+## 🌍 Deployment
+
+The website is designed to be hosted through GitHub Pages.
+
+### Deployment Instructions
+
+1. Open the repository on GitHub.
+2. Go to **Settings**.
+3. Open **Pages**.
+4. Select **Deploy from a branch**.
+5. Choose the `main` branch.
+6. Select the `/ (root)` directory.
+7. Save your configuration.
+
+Your website will be available at:
+
+```text
+https://omar-rashadooz.github.io/rashadooz-zone.com/
+```
+
+---
+
+## ⚙️ Current Implementation Notes
+
+| Component | Current Behavior |
+|---|---|
+| Article storage | Individual `.txt` files |
+| Article metadata | JavaScript array in `posts.js` |
+| Images | Local PNG files |
+| Search | Client-side JavaScript |
+| Likes | Browser-local state |
+| Hosting | GitHub Pages |
+| Backend | Not implemented |
+| Database | Not implemented |
+
+The website is currently a static front-end project. Features requiring shared user data, account management, or server-side persistence would need additional infrastructure.
+
+---
+
+## 📬 Contact & Community
+
+**Project:** RASHADOOZ ZONE  
+**Developer:** Omar Rashad
+
+- **GitHub:** [@omar-rashadooz](https://github.com/omar-rashadooz)
+- **Email:** [omarmrashad92@gmail.com](mailto:omarmrashad92@gmail.com)
+- **Instagram:** [@rashadooz_zone](https://www.instagram.com/rashadooz_zone)
+- **Discord:** [Join the Community](https://discord.gg/8DaZQyMmX)
+- **Website:** [RASHADOOZ ZONE](https://omar-rashadooz.github.io/rashadooz-zone.com/)
+
+---
+
+## 📄 License
+
+No `LICENSE` file is currently listed in the repository. Please contact the repository owner before redistributing or reusing project code and assets.
+
+---
+
+<p align="center">
+  <strong>RASHADOOZ ZONE</strong><br>
+  <em>Programming. Technology. Gaming.</em><br><br>
+  Built with passion by <strong>Omar Rashad</strong>.<br>
+  © 2026 RASHADOOZ ZONE
+</p>
