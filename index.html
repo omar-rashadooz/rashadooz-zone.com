@@ -6,8 +6,6 @@
   <title>RASHADOOZ ZONE</title>
   <meta name="description" content="RASHADOOZ ZONE: مركزك الأول لأخبار البرمجة والذكاء الاصطناعي والألعاب. أحدث الأخبار والمقالات في مكان واحد.">
   <meta name="theme-color" content="#000000">
-
-  <!-- مشاركة الموقع على فيسبوك وواتساب وغيرهم -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="RASHADOOZ ZONE">
   <meta property="og:title" content="RASHADOOZ ZONE">
@@ -19,57 +17,45 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-  <header class="site-header">
-    <h1 class="logo">RASHADOOZ <span>ZONE</span></h1>
+  <header class="top">
+    <div class="bar">
+      <button class="ic" id="menuBtn" aria-label="القائمة" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <a class="brand" href="index.html#home"><img src="logo.png" alt=""><b>RASHADOOZ <span>ZONE</span></b></a>
+      <nav class="nav" id="nav" aria-label="القائمة الرئيسية">
+        <a href="index.html#home" data-go="home">Home</a>
+        <a href="index.html#programming" data-go="programming">Programming</a>
+        <a href="index.html#games" data-go="games">Games</a>
+        <a href="index.html#contact" data-go="contact">Contact Us</a>
+      </nav>
+      <form class="search" id="searchForm" role="search"><input id="search" type="search" placeholder="ابحث في الأخبار..." autocomplete="off" aria-label="بحث"></form>
+      <button class="ic" id="searchBtn" aria-label="بحث"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+    </div>
   </header>
+  <div class="scrim" id="scrim" hidden></div>
+  <div class="chips" id="chips"></div>
 
-  <nav class="navbar">
-    <a href="#home" data-filter="home" class="active">Home</a>
-    <a href="#programming" data-filter="programming">Programming</a>
-    <a href="#games" data-filter="games">Games</a>
-    <a href="#contact" data-filter="contact">Contact Us</a>
-  </nav>
-
-  <div class="search-bar">
-    <input id="search" type="search" placeholder="ابحث في الأخبار..." autocomplete="off" aria-label="بحث">
+  <div class="wrap">
+    <main>
+      <section id="home"><div class="slider" id="slider"></div></section>
+      <h2 class="sec" id="secTitle"></h2>
+      <section class="grid" id="feed"></section>
+      <p class="no-results" id="none" hidden>لا توجد نتائج.</p>
+      <section id="contact" class="contact" hidden>
+        <h2>Contact Us</h2>
+        <p>تواصل معانا في أي وقت:</p>
+        <ul>
+          <li>البريد: <a href="mailto:omarmrashad92@gmail.com">omarmrashad92@gmail.com</a></li>
+          <li>ديسكورد: <a href="https://discord.gg/8DaZQyMmX" target="_blank" rel="noopener">انضم لسيرفر RASHADOOZ</a></li>
+          <li>انستجرام: <a href="https://www.instagram.com/rashadooz_zone" target="_blank" rel="noopener">@rashadooz_zone</a></li>
+        </ul>
+      </section>
+    </main>
+    <aside id="aside"></aside>
   </div>
 
-  <main>
-    <!-- Home: صفحة ترحيب فاضية -->
-    <section id="home" class="hero">
-      <img class="hero-logo" src="logo.png" alt="RASHADOOZ logo">
-      <h2 class="hero-title">مركزك الأول لأخبار <span>البرمجة</span> و<span>الألعاب</span></h2>
-      <p class="hero-sub">اكتشف أحدث الأخبار والمقالات عن البرمجة والذكاء الاصطناعي وعالم الألعاب في مكان واحد.</p>
-      <div class="hero-buttons">
-        <a href="#programming" class="btn btn-red" data-go="programming">Programming</a>
-        <a href="#games" class="btn btn-outline" data-go="games">Games</a>
-      </div>
+  <footer class="footer">© 2026 RASHADOOZ ZONE</footer>
 
-      <!-- آخر خبر في كل قسم: بيتبني من script.js -->
-      <div id="latest" class="latest"></div>
-    </section>
-
-    <!-- الفيد: بيتبني من script.js -->
-    <section id="feed" class="feed" hidden></section>
-
-    <!-- صفحة التواصل -->
-        <!-- صفحة التواصل -->
-    <section id="contact" class="contact" hidden>
-      <h2>Contact Us</h2>
-      <p>تواصل معانا في أي وقت:</p>
-      <ul>
-        <li>البريد: <a href="mailto:omarmrashad92@gmail.com">omarmrashad92@gmail.com</a></li>
-        <li>ديسكورد: <a href="https://discord.gg/8DaZQyMmX" target="_blank" rel="noopener">انضم لسيرفر RASHADOOZ</a></li>
-        <li>انستجرام: <a href="https://www.instagram.com/rashadooz_zone" target="_blank" rel="noopener">@rashadooz_zone</a></li>
-      </ul>
-    </section>
-  </main>
-
-  <footer class="footer">
-    © 2026 RASHADOOZ ZONE
-  </footer>
-
+  <script src="reader.js"></script>
   <script src="posts.js"></script>
   <script src="script.js"></script>
 </body>

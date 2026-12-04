@@ -1,54 +1,47 @@
-// صفحة الخبر: بتقرأ الرقم من الرابط (post.html?id=6)
-const box = document.getElementById("post");
+// صفحة الخبر: post.html?id=6 — بتقرأ الصورة (png/jpg) والمقال (txt/md) تلقائيًا
+const box = $("#post");
 const id = Number(new URLSearchParams(location.search).get("id"));
 const p = posts.find(x => x.id === id);
+buildAside($("#aside"), p ? p.category : "");
+initChrome(p ? p.category : "");
 
 if (!p) {
   document.title = "الخبر غير موجود | RASHADOOZ ZONE";
-  box.innerHTML = `
-    <div class="contact">
-      <h2>الخبر غير موجود</h2>
-      <p>الرابط ده مش مظبوط أو الخبر اتحذف.</p>
-      <p style="margin-top:14px"><a class="btn btn-red" href="index.html#home">الرجوع للرئيسية</a></p>
-    </div>`;
+  box.innerHTML = `<div class="contact"><h2>الخبر غير موجود</h2><p>الرابط ده مش مظبوط أو الخبر اتحذف.</p>
+    <p style="margin-top:14px"><a class="back" href="index.html#home">الرجوع للرئيسية</a></p></div>`;
 } else {
   document.title = `${p.title} | RASHADOOZ ZONE`;
-  
-  const desc = document.querySelector('meta[name="description"]');
-  if (desc) desc.content = `${p.title} - آخر أخبار ${p.category === "games" ? "الألعاب" : "البرمجة"} من RASHADOOZ ZONE`;
+  const art = document.createElement("article");
+  art.className = "art";
+  art.innerHTML = `
+    <div class="art-h">
+      <span class="tag">${CATS[p.category].en}</span>
+      <h1>${esc(p.title)}</h1>
+      <div class="meta"><span>${formatDate(p.date)}</span><span class="rt"></span></div>
+    </div>
+    <img class="cover" alt="${esc(p.title)}" hidden>
+    <div class="body">جاري التحميل...</div>
+    <div class="art-f"></div>`;
+  art.querySelector(".art-f").append(makeLikeButton(p));
+  box.innerHTML = `<a class="back" href="index.html#${p.category}">→ رجوع للأخبار</a>`;
+  box.append(art);
 
-  // تظبيط زرار القسم في شريط التنقل
-  document.querySelectorAll(".navbar a").forEach(a => {
-    a.classList.toggle("active", a.dataset.filter === p.category);
+  const cover = $(".cover", art), body = $(".body", art);
+  findImage(p).then(u => { if (u) { cover.src = u; cover.hidden = false; } });
+  findText(p).then(r => {
+    if (!r) { body.textContent = "تعذر تحميل المقال."; return; }
+    body.innerHTML = renderArticle(r);
+    const words = plainText(r).trim().split(/\s+/).length;
+    $(".rt", art).textContent = `${Math.max(1, Math.round(words / 180))} دقيقة قراءة`;
+    const d = $('meta[name="description"]');
+    if (d) d.content = makeExcerpt(plainText(r), 150);
   });
 
-  const back = document.createElement("a");
-  back.className = "back-link";
-  back.href = `index.html#${p.category}`;
-  back.textContent = "→ رجوع للأخبار";
-
-  const article = document.createElement("article");
-  article.className = "post";
-  article.innerHTML = `
-    <div class="post-head">
-      <img class="avatar" src="logo.png" alt="">
-      <div class="post-meta">
-        <strong>RASHADOOZ ZONE</strong>
-        <small>${p.category === "games" ? "Games" : "Programming"} · ${formatDate(p.date)}</small>
-      </div>
-    </div>
-    <h2 class="post-title post-title-lg">${p.title}</h2>
-    <img class="post-img" src="photo_num${p.id}.png" alt="${p.title}">
-    <div class="post-body">جاري التحميل...</div>
-    <div class="post-actions"></div>
-  `;
-  article.querySelector(".post-actions").appendChild(makeLikeButton(p));
-
-  box.append(back, article);
-
-  const body = article.querySelector(".post-body");
-  fetch(`subject_num${p.id}.txt`)
-    .then(r => { if (!r.ok) throw new Error(); return r.text(); })
-    .then(text => { body.textContent = text.trim(); })
-    .catch(() => { body.textContent = "تعذر تحميل المقال."; });
+  const rel = byDate.filter(x => x.category === p.category && x.id !== p.id).slice(0, 4);
+  if (rel.length) {
+    const h = document.createElement("h2"); h.className = "sec"; h.textContent = "أخبار مشابهة";
+    const g = document.createElement("section"); g.className = "grid";
+    rel.forEach(x => g.append(buildCard(x)));
+    box.append(h, g);
+  }
 }
