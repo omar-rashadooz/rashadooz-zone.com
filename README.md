@@ -2,31 +2,31 @@
 
 ### Your Hub for Programming, Technology & Gaming
 
-\<p align="center">
-&#x20; \<img src="logo.png" alt="RASHADOOZ ZONE Logo" width="180">
-\</p>
+<p align="center">
+&#x20; <img src="logo.png" alt="RASHADOOZ ZONE Logo" width="180">
+</p>
 
-\<p align="center">
-&#x20; \<strong>A modern Arabic platform for programming news, gaming updates, and technology content.\</strong>
-\</p>
+<p align="center">
+&#x20; <strong>A modern Arabic platform for programming news, gaming updates, and technology content.</strong>
+</p>
 
-\<p align="center">
-&#x20; \<a href="[https://omar-rashadooz.github.io/rashadooz-zone.com/](https://omar-rashadooz.github.io/rashadooz-zone.com/)">
+<p align="center">
+&#x20; <a href="[https://omar-rashadooz.github.io/rashadooz-zone.com/](https://omar-rashadooz.github.io/rashadooz-zone.com/)">
 &#x20;   🌐 Visit Website
-&#x20; \</a>
+&#x20; </a>
 &#x20; •
-&#x20; \<a href="[https://github.com/omar-rashadooz/rashadooz-zone.com](https://github.com/omar-rashadooz/rashadooz-zone.com)">
+&#x20; <a href="[https://github.com/omar-rashadooz/rashadooz-zone.com](https://github.com/omar-rashadooz/rashadooz-zone.com)">
 &#x20;   💻 Source Code
-&#x20; \</a>
+&#x20; </a>
 &#x20; •
-&#x20; \<a href="[https://www.instagram.com/rashadooz_zone](https://www.instagram.com/rashadooz_zone)">
+&#x20; <a href="[https://www.instagram.com/rashadooz_zone](https://www.instagram.com/rashadooz_zone)">
 &#x20;   📸 Instagram
-&#x20; \</a>
+&#x20; </a>
 &#x20; •
-&#x20; \<a href="[https://discord.gg/8DaZQyMmX](https://discord.gg/8DaZQyMmX)">
+&#x20; <a href="[https://discord.gg/8DaZQyMmX](https://discord.gg/8DaZQyMmX)">
 &#x20;   💬 Discord
-&#x20; \</a>
-\</p>
+&#x20; </a>
+</p>
 
 ---
 
