@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="logo.png" width="140" alt="RASHADOOZ ZONE logo">
+<img src="photo/logo.png" width="140" alt="RASHADOOZ ZONE logo">
 
 # RASHADOOZ ZONE
 
@@ -88,25 +88,28 @@ Palette: black `#000000`, red `#e10600`, white `#ffffff`.
 
 ```text
 .
-├── index.html        # Home: slider, feed, categories, contact
-├── post.html         # Single post page (post.html?id=N)
-├── style.css         # All styling
-├── script.js         # Home page logic: slider, filtering, search
-├── post.js           # Post page logic
-├── posts.js          # Post index + shared UI helpers (header, aside, cards)
-├── reader.js         # Image/text discovery and Markdown/TXT rendering
-├── sitemap.xml       # Search engine sitemap
-├── logo.png          # Logo and favicon
-├── Cairo-Bold.ttf    # Font
-├── Cairo-Black.ttf   # Font
-├── photo_numN.*      # Cover image for post N
-└── subject_numN.*    # Article for post N (.txt or .md)
+├── index.html              # Home: slider, feed, categories, contact
+├── post.html               # Single post page (post.html?id=N)
+├── style.css               # All styling
+├── script.js               # Home page logic: slider, filtering, search
+├── post.js                 # Post page logic
+├── posts.js                # Post index + shared UI helpers (header, aside, cards)
+├── reader.js               # Image/article discovery and Markdown/TXT rendering
+├── sitemap.xml             # Search engine sitemap
+├── google619b0bc2ca0f6f28.html   # Search Console verification
+├── Cairo-Bold.ttf          # Font
+├── Cairo-Black.ttf         # Font
+├── photo/
+│   ├── logo.png            # Logo and favicon
+│   └── photo_numN.png      # Cover image for post N (png / jpg / jpeg / webp)
+└── articles/
+    └── subject_numN.md     # Article for post N (.md preferred, .txt also supported)
 ```
 
 ## How it works
 
 1. `posts.js` holds the list of posts (id, title, category, date, likes).
-2. For every post, `reader.js` looks for `photo_num<id>.<ext>` and `subject_num<id>.<ext>`, trying each supported extension in order, and caches the result.
+2. For every post, `reader.js` looks for `photo/photo_num<id>.<ext>` and `articles/subject_num<id>.<ext>`, trying each supported extension in order, and caches the result.
 3. `script.js` renders the slider and cards, and keeps article text in memory for search.
 4. `post.js` renders the full article, using the Markdown or plain-text renderer according to the file type.
 
@@ -116,11 +119,11 @@ Pages are static, so they can be hosted anywhere that serves files.
 
 **1. Add the image**
 
-Upload the cover as `photo_num19.png` (or `.jpg`, `.jpeg`, `.webp`).
+Upload the cover to the `photo/` folder as `photo_num19.png` (or `.jpg`, `.jpeg`, `.webp`).
 
 **2. Add the article**
 
-Upload the text as `subject_num19.txt` or `subject_num19.md`.
+Upload the text to the `articles/` folder as `subject_num19.md` (or `.txt`).
 
 **3. Register the post**
 
@@ -137,8 +140,8 @@ Add one line at the **top** of the list in `posts.js`:
 | `category` | `programming` or `games`. |
 | `date` | Publish date as `YYYY-MM-DD`. `YYYY-M-D` is also accepted. The slider shows the five newest dates. |
 | `likes` | Starting like count. A small random offset is added per visit. |
-| `img` | *Optional.* Custom image file name, e.g. `"cover.jpg"`. |
-| `file` | *Optional.* Custom article file name, e.g. `"article.md"`. |
+| `img` | *Optional.* Custom image file name inside `photo/`, e.g. `"cover.jpg"`. |
+| `file` | *Optional.* Custom article file name inside `articles/`, e.g. `"article.md"`. |
 
 Commit and push. GitHub Pages usually updates within a minute or two. To help search engines pick the post up faster, add `post.html?id=19` to `sitemap.xml`.
 
@@ -146,10 +149,10 @@ Commit and push. GitHub Pages usually updates within a minute or two. To help se
 
 | Content | Formats | Default file name |
 |---------|---------|-------------------|
-| Cover image | `png`, `jpg`, `jpeg`, `webp` | `photo_num<id>.<ext>` |
-| Article | `txt`, `md` | `subject_num<id>.<ext>` |
+| Cover image | `png`, `jpg`, `jpeg`, `webp` | `photo/photo_num<id>.<ext>` |
+| Article | `md` (preferred), `txt` | `articles/subject_num<id>.<ext>` |
 
-Markdown elements supported in `.md` articles:
+If both `.md` and `.txt` versions of an article exist, the `.md` file is used. Markdown elements supported in `.md` articles (including nested lists):
 
 ````markdown
 # Heading        ## Sub-heading

@@ -115,6 +115,8 @@ aside { display: flex; flex-direction: column; gap: 16px; }
 .body a { color: var(--red); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
 .body img { border-radius: 10px; border: 1px solid var(--line); margin-inline: auto; }
 .body ul, .body ol { padding-inline-start: 1.4em; }
+.body li + li { margin-top: .45em; }
+.body li > ul, .body li > ol { margin-top: .45em; }
 .body blockquote { border-inline-start: 4px solid var(--red); padding: 2px 14px; background: var(--soft); border-radius: 8px; }
 .body code { direction: ltr; unicode-bidi: isolate; background: var(--soft); padding: 0 6px; border-radius: 6px; font: .9em ui-monospace, Consolas, monospace; }
 .body pre { direction: ltr; text-align: left; overflow-x: auto; background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: 12px; line-height: 1.7; }
@@ -123,7 +125,7 @@ aside { display: flex; flex-direction: column; gap: 16px; }
 .tbl { overflow-x: auto; }
 .body table { border-collapse: collapse; width: 100%; }
 .body th, .body td { border: 1px solid var(--line); padding: 6px 10px; }
-.body th { background: var(--red); }
+.body th { background: var(--red); text-align: start; }
 .art-f { display: flex; padding: 0 20px 18px; }
 
 /* ===== لعبة X O (بتظهر في القايمة الجانبية على الموبايل بس) ===== */

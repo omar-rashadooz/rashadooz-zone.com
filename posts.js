@@ -246,7 +246,7 @@ function buildAside(el, active) {
       ${top.map(p => `<li><a class="mini" href="post.html?id=${p.id}"><img alt=""><span>${esc(p.title)}</span></a></li>`).join("")}
     </ul></section>
     <section class="box about">
-      <div class="ab-top"><img class="ab-logo" src="logo.png" alt=""><div><h3>عن RASHADOOZ ZONE</h3>
+      <div class="ab-top"><img class="ab-logo" src="photo/logo.png" alt=""><div><h3>عن RASHADOOZ ZONE</h3>
         <p>منصة عربية لأخبار البرمجة والذكاء الاصطناعي والألعاب، أخبار ومقالات بلغة مبسطة في مكان واحد.</p></div></div>
       <div class="stats"><span>آخر تحديث</span><b>${formatDate(byDate[0].date).split(" · ")[0]}</b></div>
       <div class="social">${LINKS.map(l => `<a href="${l.h}"${linkAttr(l)}>${ICONS[l.k]}${l.t}</a>`).join("")}</div>
