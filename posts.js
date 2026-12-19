@@ -3,7 +3,6 @@
 // likes: العدد الأساسي للايكات (بيزيد عليه رقم عشوائي صغير مع كل زيارة)
 // خبر جديد: ضيف سطر هنا + صورة photo_numX.png + مقال subject_numX.txt
 const posts = [
-  { id: 19, title: "offline and locally Ai : الخصوصية التامة",  category: "programming", date: "2026-12-06", likes: 236 },
   { id: 18, title: "Need for speed series",   category: "games", date: "2026-12-5", likes: 442 },
   { id: 17, title: "GTA 6 release أخيراً",   category: "games", date: "2026-12-3", likes: 711 },
   { id: 16, title: "RASHADOOZ OS BETA !!",   category: "programming", date: "2026-11-11", likes: 307 },
@@ -125,7 +124,7 @@ function initGame(host) {
   const RND = { easy: .5, hard: .15 }; // احتمال إن الكمبيوتر يلعب حركة عشوائية (مستحيل = بيلعب بأفضل حركة دايمًا)
   const score = Object.fromEntries(LEVELS.map(([k]) => [k, { w: 0, l: 0, d: 0 }]));
   let b, over, gen = 0, level = "easy";
-  host.className = "ttt";
+  host.classList.add("ttt");
   host.innerHTML = `<h3>استراحة: X O</h3><div class="ttt-lv" role="group" aria-label="مستوى الصعوبة"></div><div class="ttt-board"></div><p class="ttt-msg" aria-live="polite"></p>
     <div class="ttt-foot"><small></small><button type="button">لعبة جديدة</button></div>`;
   const lv = $(".ttt-lv", host), board = $(".ttt-board", host), msg = $(".ttt-msg", host), sc = $("small", host);
@@ -218,7 +217,7 @@ function initChrome(active) {
   const items = [["home", "كل الأخبار"], ...Object.entries(CATS).map(([k, v]) => [k, v.ar])];
   $("#chips").innerHTML = items.map(([k, t]) => `<a href="index.html#${k}" data-go="${k}" class="${k === active ? "on" : ""}">${t}</a>`).join("");
   nav.querySelectorAll("a").forEach(a => a.classList.toggle("on", a.dataset.go === active));
-  const g = document.createElement("div"); nav.append(g); initGame(g);
+  const g = document.createElement("div"); g.className = "ttt-nav"; nav.append(g); initGame(g);
 }
 
 // أيقونات وروابط التواصل (بتتستخدم في الأسايد وصفحة Contact Us)
@@ -246,6 +245,7 @@ function buildAside(el, active) {
     <section class="box"><h3>الأكثر إعجابًا</h3><ul>
       ${top.map(p => `<li><a class="mini" href="post.html?id=${p.id}"><img alt=""><span>${esc(p.title)}</span></a></li>`).join("")}
     </ul></section>
+    <section class="box ttt-box"></section>
     <section class="box about">
       <div class="ab-top"><img class="ab-logo" src="photo/logo.png" alt=""><div><h3>عن RASHADOOZ ZONE</h3>
         <p>منصة عربية لأخبار البرمجة والذكاء الاصطناعي والألعاب، أخبار ومقالات بلغة مبسطة في مكان واحد.</p></div></div>
@@ -253,6 +253,7 @@ function buildAside(el, active) {
       <div class="social">${LINKS.map(l => `<a href="${l.h}"${linkAttr(l)}>${ICONS[l.k]}${l.t}</a>`).join("")}</div>
     </section>`;
   el.querySelectorAll(".mini").forEach((a, k) => setImg(a.querySelector("img"), top[k], a));
+  initGame($(".ttt-box", el)); // نسخة اللعبة اللي بتظهر في الأسايد على الكمبيوتر
 }
 
 // كارت خبر (الفيد + الأخبار المشابهة). onText بتتنادى لما المقال يتحمل (للبحث)

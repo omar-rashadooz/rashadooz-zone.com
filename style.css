@@ -129,7 +129,8 @@ aside { display: flex; flex-direction: column; gap: 16px; }
 .art-f { display: flex; padding: 0 20px 18px; }
 
 /* ===== لعبة X O (بتظهر في القايمة الجانبية على الموبايل بس) ===== */
-.ttt { display: none; text-align: center; }
+.ttt { text-align: center; }
+.ttt-nav { display: none; } /* نسخة القايمة الجانبية (موبايل بس) */
 .ttt h3 { font-size: 1rem; font-weight: 900; color: var(--red); margin-bottom: 8px; }
 .ttt-lv { display: flex; gap: 4px; margin-bottom: 10px; }
 .ttt-lv button { flex: 1; background: transparent; border: 1px solid var(--red); border-radius: 999px; font-size: .8rem; line-height: 1.8; }
@@ -197,7 +198,8 @@ aside { display: flex; flex-direction: column; gap: 16px; }
   .nav { position: fixed; inset-block: 0; inset-inline-start: 0; width: min(300px, 80vw); flex-direction: column; direction: rtl; margin: 0; padding: 70px 16px 16px; background: var(--black); border-inline-end: 2px solid var(--red); z-index: 70; transform: translateX(100%); visibility: hidden; overflow-y: auto; transition: transform .25s, visibility .25s; }
   .nav.open { transform: none; visibility: visible; }
   .nav a { padding: 8px 16px; }
-  .ttt { display: block; margin-top: 14px; padding: 12px; border: 1px solid var(--line); border-radius: var(--r); }
+  .ttt-nav { display: block; margin-top: 14px; padding: 12px; border: 1px solid var(--line); border-radius: var(--r); }
+  .ttt-box { display: none; } /* على الموبايل اللعبة جوه القايمة الجانبية */
   .chips { display: flex; gap: 8px; overflow-x: auto; padding: 10px 12px 0; scrollbar-width: none; }
   .chips a { flex: none; border: 1px solid var(--red); border-radius: 999px; padding: 0 16px; }
   .chips a.on { background: var(--red); }
