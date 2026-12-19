@@ -3,7 +3,9 @@
 // likes: العدد الأساسي للايكات (بيزيد عليه رقم عشوائي صغير مع كل زيارة)
 // خبر جديد: ضيف سطر هنا + صورة photo_numX.png + مقال subject_numX.txt
 const posts = [
-  { id: 18, title: "Need for speed series",   category: "games", date: "2026-12-5", likes: 442 },
+  { id: 20, title: "CyberPunk 2077 : الأنطلاق الكارثي",   category: "games", date: "2026-12-19", likes: 609 },
+  { id: 19, title: "offline models : الخصوصية التامة",   category: "programming", date: "2026-12-13", likes: 378 },
+  { id: 18, title: "Need for speed series",   category: "games", date: "2026-12-10", likes: 442 },
   { id: 17, title: "GTA 6 release أخيراً",   category: "games", date: "2026-12-3", likes: 711 },
   { id: 16, title: "RASHADOOZ OS BETA !!",   category: "programming", date: "2026-11-11", likes: 307 },
   { id: 15, title: "Playstation 5 انكسرت حمايته ؟",   category: "games", date: "2026-10-15", likes: 316 },
